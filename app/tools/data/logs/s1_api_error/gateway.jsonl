@@ -1,0 +1,5 @@
+{"offset_s": 45, "level": "ERROR", "logger": "proxy", "message": "upstream order-service /api/v1/orders 504 after 4200ms"}
+{"offset_s": 150, "level": "WARN", "logger": "proxy", "message": "upstream latency p99 4100ms exceeds SLO 800ms"}
+{"offset_s": 320, "level": "ERROR", "logger": "proxy", "message": "upstream order-service /api/v1/orders 504 after 4300ms, retry=1"}
+{"offset_s": 610, "level": "INFO", "logger": "access", "message": "GET /api/v1/health 200 in 3ms"}
+{"offset_s": 900, "level": "ERROR", "logger": "proxy", "message": "upstream order-service /api/v1/orders 503 after 2100ms"}

@@ -1,0 +1,6 @@
+{"offset_s": 50, "level": "ERROR", "logger": "jvm", "message": "java.lang.OutOfMemoryError: Java heap space"}
+{"offset_s": 70, "level": "WARN", "logger": "gc", "message": "Full GC (Allocation Failure) 4.218s, heap 3.9G/4.0G after"}
+{"offset_s": 95, "level": "ERROR", "logger": "http", "message": "POST /api/v1/orders 500 java.lang.OutOfMemoryError: Java heap space"}
+{"offset_s": 180, "level": "ERROR", "logger": "jvm", "message": "java.lang.OutOfMemoryError: GC overhead limit exceeded"}
+{"offset_s": 260, "level": "WARN", "logger": "gc", "message": "Full GC (Ergonomics) 5.03s, heap 3.95G/4.0G after"}
+{"offset_s": 1400, "level": "INFO", "logger": "app", "message": "order-service restarted by liveness probe, attempt 1"}

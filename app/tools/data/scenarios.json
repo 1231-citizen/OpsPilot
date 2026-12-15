@@ -1,0 +1,50 @@
+{
+  "s1_api_error": {
+    "title": "服务正常但接口大面积超时",
+    "description": "order-service 进程健康、CPU 正常，但 /api/v1/orders 返回 503/504，日志指向下游 payment-service 连接超时。",
+    "services": {
+      "gateway": {"state": "running", "cpu": 18, "mem": 41, "restarts": 0, "uptime_s": 604800, "pod_status": "Running"},
+      "order-service": {"state": "running", "cpu": 42, "mem": 38, "restarts": 0, "uptime_s": 86400, "pod_status": "Running"},
+      "payment-service": {"state": "running", "cpu": 91, "mem": 88, "restarts": 0, "uptime_s": 172800, "pod_status": "Running", "note": "连接池使用率 198/200"},
+      "user-service": {"state": "running", "cpu": 12, "mem": 30, "restarts": 0, "uptime_s": 259200, "pod_status": "Running"},
+      "inventory-service": {"state": "running", "cpu": 22, "mem": 35, "restarts": 0, "uptime_s": 259200, "pod_status": "Running"}
+    },
+    "apis": [
+      {"service": "gateway", "endpoint": "/api/v1/orders", "status": 504, "p95_ms": 3200, "p99_ms": 4200, "error_rate": 0.29, "rps": 120},
+      {"service": "order-service", "endpoint": "/api/v1/orders", "status": 503, "p95_ms": 2100, "p99_ms": 3800, "error_rate": 0.31, "rps": 120},
+      {"service": "order-service", "endpoint": "/api/v1/orders/{id}", "status": 200, "p95_ms": 90, "p99_ms": 180, "error_rate": 0.01, "rps": 300},
+      {"service": "payment-service", "endpoint": "/api/v1/payments", "status": 200, "p95_ms": 240, "p99_ms": 260, "error_rate": 0.02, "rps": 90},
+      {"service": "user-service", "endpoint": "/api/v1/users/{id}", "status": 200, "p95_ms": 30, "p99_ms": 55, "error_rate": 0.0, "rps": 40}
+    ]
+  },
+  "s2_oom": {
+    "title": "异常日志指向内存溢出",
+    "description": "order-service 内存 94%，日志出现连续 OutOfMemoryError 与 Full GC 长停顿，接口 500 比例上升。",
+    "services": {
+      "gateway": {"state": "running", "cpu": 22, "mem": 44, "restarts": 0, "uptime_s": 604800, "pod_status": "Running"},
+      "order-service": {"state": "running", "cpu": 76, "mem": 94, "restarts": 1, "uptime_s": 7200, "pod_status": "Running", "note": "堆内存 3.9G/4.0G"},
+      "payment-service": {"state": "running", "cpu": 35, "mem": 42, "restarts": 0, "uptime_s": 172800, "pod_status": "Running"},
+      "inventory-service": {"state": "running", "cpu": 24, "mem": 33, "restarts": 0, "uptime_s": 259200, "pod_status": "Running"}
+    },
+    "apis": [
+      {"service": "order-service", "endpoint": "/api/v1/orders", "status": 500, "p95_ms": 1400, "p99_ms": 1800, "error_rate": 0.12, "rps": 118},
+      {"service": "order-service", "endpoint": "/api/v1/orders/{id}", "status": 200, "p95_ms": 120, "p99_ms": 240, "error_rate": 0.03, "rps": 280},
+      {"service": "payment-service", "endpoint": "/api/v1/payments", "status": 200, "p95_ms": 210, "p99_ms": 250, "error_rate": 0.01, "rps": 95}
+    ]
+  },
+  "s3_unhealthy": {
+    "title": "进程假死，需要重启",
+    "description": "order-service 容器 Running 但健康检查超时，接口 100% 502，日志几乎没有有效线索，需要人工批准重启。",
+    "services": {
+      "gateway": {"state": "running", "cpu": 15, "mem": 38, "restarts": 0, "uptime_s": 604800, "pod_status": "Running"},
+      "order-service": {"state": "unhealthy", "cpu": 3, "mem": 96, "restarts": 0, "uptime_s": 259200, "pod_status": "Running", "note": "主线程阻塞，健康检查连续失败"},
+      "payment-service": {"state": "running", "cpu": 30, "mem": 40, "restarts": 0, "uptime_s": 172800, "pod_status": "Running"},
+      "inventory-service": {"state": "running", "cpu": 20, "mem": 31, "restarts": 0, "uptime_s": 259200, "pod_status": "Running"}
+    },
+    "apis": [
+      {"service": "gateway", "endpoint": "/api/v1/orders", "status": 502, "p95_ms": 3000, "p99_ms": 3001, "error_rate": 1.0, "rps": 0},
+      {"service": "order-service", "endpoint": "/api/v1/orders", "status": 502, "p95_ms": 3000, "p99_ms": 3001, "error_rate": 1.0, "rps": 0},
+      {"service": "payment-service", "endpoint": "/api/v1/payments", "status": 200, "p95_ms": 200, "p99_ms": 230, "error_rate": 0.0, "rps": 0}
+    ]
+  }
+}

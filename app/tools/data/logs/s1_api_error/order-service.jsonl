@@ -1,0 +1,7 @@
+{"offset_s": 40, "level": "ERROR", "logger": "http", "message": "POST /api/v1/orders 500 -> downstream payment-service call failed: dial tcp 10.20.3.17:8080: i/o timeout"}
+{"offset_s": 55, "level": "WARN", "logger": "retry", "message": "retry 1/2 payment-service createPayment after 800ms"}
+{"offset_s": 120, "level": "ERROR", "logger": "http", "message": "GET /api/v1/orders?page=1 503 service degraded: circuit breaker OPEN for payment-service"}
+{"offset_s": 240, "level": "WARN", "logger": "circuit", "message": "circuit breaker payment-service CLOSED -> OPEN, failure rate 42%"}
+{"offset_s": 420, "level": "ERROR", "logger": "http", "message": "POST /api/v1/orders 500 -> context deadline exceeded while waiting for payment result"}
+{"offset_s": 900, "level": "INFO", "logger": "http", "message": "GET /api/v1/orders/10086 200 in 34ms"}
+{"offset_s": 1500, "level": "INFO", "logger": "app", "message": "order-service started, version 2.14.0, profile prod"}

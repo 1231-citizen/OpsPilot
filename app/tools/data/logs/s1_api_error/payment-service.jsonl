@@ -1,0 +1,5 @@
+{"offset_s": 60, "level": "WARN", "logger": "db", "message": "HikariPool-1 connection pool usage 198/200"}
+{"offset_s": 130, "level": "ERROR", "logger": "db", "message": "HikariPool-1 - Connection is not available, request timed out after 3000ms"}
+{"offset_s": 260, "level": "WARN", "logger": "jdbc", "message": "slow query detected: select * from payment_order where status=? took 4200ms"}
+{"offset_s": 700, "level": "INFO", "logger": "payment", "message": "payment callback consumer lag 120 messages"}
+{"offset_s": 1100, "level": "WARN", "logger": "db", "message": "HikariPool-1 connection pool usage 200/200, waiting threads 37"}

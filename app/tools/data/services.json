@@ -1,0 +1,32 @@
+{
+  "gateway": {
+    "display": "API 网关",
+    "dependencies": ["order-service"],
+    "pods": 2,
+    "owner": "infra"
+  },
+  "order-service": {
+    "display": "订单服务",
+    "dependencies": ["payment-service", "inventory-service"],
+    "pods": 3,
+    "owner": "trade"
+  },
+  "payment-service": {
+    "display": "支付服务",
+    "dependencies": [],
+    "pods": 2,
+    "owner": "pay"
+  },
+  "user-service": {
+    "display": "用户服务",
+    "dependencies": [],
+    "pods": 2,
+    "owner": "user"
+  },
+  "inventory-service": {
+    "display": "库存服务",
+    "dependencies": [],
+    "pods": 2,
+    "owner": "supply"
+  }
+}

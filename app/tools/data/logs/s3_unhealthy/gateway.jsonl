@@ -1,0 +1,2 @@
+{"offset_s": 35, "level": "ERROR", "logger": "proxy", "message": "upstream order-service /api/v1/orders 502 after 3001ms"}
+{"offset_s": 200, "level": "ERROR", "logger": "proxy", "message": "upstream order-service /api/v1/orders 502 after 3000ms, upstream connection reset"}

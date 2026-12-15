@@ -1,0 +1,3 @@
+{"offset_s": 100, "level": "INFO", "logger": "http", "message": "GET /api/v1/stock/SKU1001 200 in 21ms"}
+{"offset_s": 400, "level": "INFO", "logger": "http", "message": "POST /api/v1/stock/reserve 200 in 38ms"}
+{"offset_s": 800, "level": "INFO", "logger": "http", "message": "GET /api/v1/stock/SKU2057 200 in 19ms"}

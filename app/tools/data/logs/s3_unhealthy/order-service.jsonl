@@ -1,0 +1,4 @@
+{"offset_s": 30, "level": "WARN", "logger": "health", "message": "health check took 3200ms (limit 1000ms), endpoint /actuator/health"}
+{"offset_s": 90, "level": "ERROR", "logger": "health", "message": "liveness probe failed, container still running but not serving"}
+{"offset_s": 150, "level": "WARN", "logger": "app", "message": "heartbeat missed 3 times, main thread blocked?"}
+{"offset_s": 300, "level": "ERROR", "logger": "health", "message": "liveness probe failed, consecutive failures 2"}
