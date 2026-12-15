@@ -1,0 +1,61 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ---- 运行时数据（SQLite 不进库）----
+data/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+
+# ---- 本地配置（含密钥，绝不提交）----
+.env
+.env.local
+
+# ---- 开发期临时目录（含 pip 缓存、沙箱补丁）----
+.tmp/
+.devtools/
+
+# ---- 编辑器 / 系统 ----
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# 真机演示的运行时日志/pid
+demo_shop/runtime/
+
+# Keep local credentials and generated files out of future commits.
+.env
+.env.*
+!.env.example
+*.env
+.envrc
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.log
+*.db*
+*.sqlite*
+*.pid
+*.bak
+secrets.*
+credentials.*
+.streamlit/secrets.toml
+.dsh-ops-update-*.lock
+.tmp*/
+.coverage*
+*.zip
+
+/b.txt

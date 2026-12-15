@@ -1,0 +1,30 @@
+# OpsPilot 本地/演示用编排
+# 用法：
+#   cp .env.example .env          # 填 LLM_API_KEY（不填则默认 mock 模型）
+#   docker compose up --build
+#   curl http://127.0.0.1:8000/healthz
+
+name: opspilot
+
+services:
+  api:
+    build: .
+    image: opspilot:local
+    ports:
+      - "8000:8000"
+    environment:
+      APP_ENV: prod
+      LLM_PROVIDER: ${LLM_PROVIDER:-mock}
+      LLM_MODEL: ${LLM_MODEL:-deepseek-chat}
+      LLM_BASE_URL: ${LLM_BASE_URL:-https://api.deepseek.com/v1}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      DATABASE_URL: sqlite+aiosqlite:////app/data/app.sqlite
+      CHECKPOINT_DB_URL: /app/data/checkpoints.sqlite
+      AGENT_MAX_STEPS: ${AGENT_MAX_STEPS:-12}
+      AGENT_MAX_TOOL_CALLS: ${AGENT_MAX_TOOL_CALLS:-8}
+    volumes:
+      - opspilot-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  opspilot-data:
